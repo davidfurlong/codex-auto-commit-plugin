@@ -15,21 +15,28 @@ cd codex-auto-commit-plugin
 python3 scripts/install_personal_plugin.py
 ```
 
-Then:
+If Codex is already running, restart it. Then:
 
-1. Restart Codex.
-2. Open the plugin directory.
-3. Choose the `Personal Plugins` marketplace.
-4. Install or enable `Auto Commit`.
+1. Select `Plugins` from the left sidebar.
+
+   ![Plugins in the left sidebar](docs/images/install-step-1-plugins-sidebar.png)
+
+2. Open the marketplace dropdown that defaults to `Built by OpenAI`, then select `Personal Plugins`.
+
+   ![Selecting Personal Plugins from the marketplace dropdown](docs/images/install-step-2-personal-plugins.png)
+
+3. Find `Auto Commit` and press the `+` button.
+
+   ![Installing the Auto Commit plugin](docs/images/install-step-3-auto-commit.png)
 
 ### Repo-scoped install
 
 1. Clone this repo locally.
 2. Open the repo in Codex.
-3. Restart Codex.
-4. Open the plugin directory.
-5. Choose the `Hook Git Local` marketplace.
-6. Install or enable `Auto Commit`.
+3. If Codex is already running, restart it.
+4. Select `Plugins` from the left sidebar.
+5. Open the marketplace dropdown that defaults to `Built by OpenAI`, then select `Hook Git Local`.
+6. Find `Auto Commit` and press the `+` button.
 
 ## Docs
 
