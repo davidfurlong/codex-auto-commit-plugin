@@ -209,7 +209,10 @@ def main() -> int:
         if event not in {"UserPromptSubmit", "Stop"}:
             return emit({"continue": True})
 
-        git_root, git_dir = ensure_git_repo(payload["cwd"])
+        try:
+            git_root, git_dir = ensure_git_repo(payload["cwd"])
+        except HookError:
+            return emit({"continue": True})
 
         if event == "UserPromptSubmit":
             return record_prompt(payload, git_dir)

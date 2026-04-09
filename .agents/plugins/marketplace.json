@@ -1,0 +1,20 @@
+{
+  "name": "hook-git-local",
+  "interface": {
+    "displayName": "Hook Git Local"
+  },
+  "plugins": [
+    {
+      "name": "auto-commit",
+      "source": {
+        "source": "local",
+        "path": "./plugins/auto-commit"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

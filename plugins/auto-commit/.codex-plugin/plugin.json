@@ -1,0 +1,27 @@
+{
+  "name": "auto-commit",
+  "version": "0.1.0",
+  "description": "Automatically commit each Codex prompt and response turn into git with an atomic repository lock.",
+  "author": {
+    "name": "David Furlong"
+  },
+  "skills": "./skills/",
+  "hooks": "./hooks.json",
+  "interface": {
+    "displayName": "Auto Commit",
+    "shortDescription": "Commit each Codex turn into git automatically",
+    "longDescription": "Bundles a global Codex hook that records each prompt on submission and commits the matching turn on Stop using a repository lock, with prompt and response text included in the commit message.",
+    "developerName": "David Furlong",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Explain how the auto-commit plugin works",
+      "Help me scope auto-commit to selected repos",
+      "Debug why the auto-commit hook skipped a repo"
+    ],
+    "brandColor": "#1F6FEB"
+  }
+}
