@@ -2,6 +2,9 @@
 
 Each prompt and agent response is committed automatically alongside the agent's file changes, so the context of the change is not lost. Instead of reverting an agent change, prompt it to fix the next commit instead. See [this post from Peter Steinberger](https://x.com/steipete/status/1978374509779431435?s=20).
 
+> [!WARNING]
+> Prompts and agent responses may be committed verbatim into git history. Do not paste API keys, passwords, tokens, private keys, or other secrets into Codex while this plugin is enabled.
+
 ## Install
 
 ### Personal install

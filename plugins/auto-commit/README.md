@@ -2,6 +2,9 @@
 
 This Codex plugin installs global `UserPromptSubmit` and `Stop` hooks that commit each Codex turn into git with an atomic repository lock.
 
+> [!WARNING]
+> Prompts and agent responses may be committed verbatim into git history. Do not paste API keys, passwords, tokens, private keys, or other secrets into Codex while this plugin is enabled.
+
 ## What it does
 
 - Records the prompt under `.git/codex-hooks/turn-prompts/`
