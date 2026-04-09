@@ -141,6 +141,9 @@ def commit_turn(payload: dict[str, Any], git_root: pathlib.Path, git_dir: pathli
     session_id = safe_name(payload["session_id"])
     turn_id = safe_name(payload["turn_id"])
     prompt_path = git_dir / "codex-hooks" / "turn-prompts" / session_id / f"{turn_id}.json"
+    if payload.get("stop_hook_active") and not prompt_path.exists():
+        return emit({"continue": True})
+
     state = load_prompt_state(prompt_path)
     prompt = state.get("prompt", "")
     response = payload.get("last_assistant_message") or ""
@@ -174,6 +177,7 @@ def commit_turn(payload: dict[str, Any], git_root: pathlib.Path, git_dir: pathli
             message_file.write(commit_message)
             message_path = message_file.name
 
+        committed = False
         try:
             if not ALLOW_EMPTY_COMMITS:
                 diff_result = subprocess.run(
@@ -183,14 +187,16 @@ def commit_turn(payload: dict[str, Any], git_root: pathlib.Path, git_dir: pathli
                     text=True,
                 )
                 if diff_result.returncode == 0:
+                    committed = True
                     return emit({"continue": True})
                 if diff_result.returncode not in (0, 1):
                     raise HookError(diff_result.stderr.strip() or "Unable to inspect staged diff.")
 
             git_run(str(git_root), *commit_args, "-F", message_path)
+            committed = True
         finally:
             os.unlink(message_path)
-            if prompt_path.exists():
+            if committed and prompt_path.exists():
                 prompt_path.unlink()
 
     return emit({"continue": True})
